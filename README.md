@@ -162,18 +162,24 @@ Key names are listed in the [QMK keycode reference](https://docs.qmk.fm/keycodes
 
 ## 3D-printed parts
 
-[All_Parts.3mf](3D/All_Parts.3mf) contains everything on four plates, set up for a Bambu Lab X1 Carbon with a 0.4 mm nozzle, 0.2 mm layers and PLA:
+The files are set up for a Bambu Lab X1 Carbon and PLA. The keycaps have their own files because they are printed with a 0.2 mm nozzle, which the small text needs. Everything else uses a 0.4 mm nozzle.
 
-| Plate | Parts |
-| --- | --- |
-| 1 | Storage case, bottom and lid |
-| 2 | Enclosure lid |
-| 3 | Four keycaps with two-color text |
-| 4 | Enclosure bottom |
+| File | Nozzle | Parts |
+| --- | --- | --- |
+| [Enclosure_And_Storage.3mf](3D/Enclosure_And_Storage.3mf) | 0.4 mm | Plate 1: storage case, bottom and lid<br>Plate 2: enclosure lid<br>Plate 3: enclosure bottom |
+| [Keycaps.3mf](3D/Keycaps.3mf) | 0.2 mm | ESC, TAB, ENT and F2 with two-color text |
+| [Extra_Keycaps.3mf](3D/Extra_Keycaps.3mf) | 0.2 mm | Other keycaps for Key 4: F1, F5, F8, F10, F11, F12 and DEL |
+| [Assembly_Jig.3mf](3D/Assembly_Jig.3mf) | 0.4 mm | Jig for assembling the enclosure |
 
-[Extra_Keycaps.3mf](3D/Extra_Keycaps.3mf) has other keycaps for Key 4: F1, F5, F8, F10, F11, F12 and DEL. They have the same size and print settings as the F2 keycap. Delete the ones you don't need in the slicer before printing.
+Print settings:
 
-**Tip:** Print the keycaps with a 0.2 mm nozzle for sharper text. The files are set up for 0.4 mm, so select the 0.2 mm nozzle profile in the slicer first and keep the 0.1 mm layer height on the keycaps.
+| Part | Layer height | Walls | Infill |
+| --- | --- | --- | --- |
+| Enclosure, lid and bottom | 0.1 mm | 4 | 40% |
+| Keycaps | 0.1 mm | 4 | 100% |
+| Storage case and assembly jig | 0.2 mm | 2 | 15% |
+
+The extra keycaps have the same size and print settings as the F2 keycap. Delete the ones you don't need in the slicer before printing.
 
 ## Bill of Materials (3D)
 
