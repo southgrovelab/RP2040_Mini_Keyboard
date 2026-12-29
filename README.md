@@ -32,7 +32,7 @@ The full user manual, in English and Swedish, is in [Manual](Manual/).
 | [Firmware/rppk](Firmware/rppk) | QMK keyboard definition and default keymap |
 | [KiCad](KiCad) | Schematic, PCB layout, project file (KiCad 10) and 3D models |
 | [Production](Production) | Gerber and drill files (zip), bill of materials (`bom.csv`) and component positions (`.pos`) |
-| [3D](3D) | Print-ready enclosure, keycaps, storage case and assembly jig for Bambu Lab (.3mf) |
+| [3D](3D) | Print-ready enclosure, keycaps, extra keycaps, storage case and assembly jig for Bambu Lab (.3mf) |
 | [Manual](Manual) | User manual (Markdown and PDF) |
 | [Images](Images) | Product pictures |
 
@@ -58,6 +58,13 @@ GPIO assignment:
 | Key 3 (Enter) | GP19 |
 | Key 4 (F2 / Ctrl+Alt+Del) | GP20 |
 | Arrow mode LED | GP18 |
+
+## Firmware
+
+There are two ways to get the firmware:
+
+- **Download a finished file.** The [latest release](https://github.com/southgrovelab/RP2040_Mini_Keyboard/releases/latest) has one `.uf2` file for each choice of Key 4: F1, F2, F5, F8, F10, F11, F12 and DEL. Nothing needs to be installed. Download the one you want and go to [Flashing](#flashing).
+- **Build it yourself with QMK**, if you want to change something or use another key.
 
 ## Building the firmware
 
@@ -103,7 +110,9 @@ The finished firmware is saved as `~/qmk_firmware/rppk_default.uf2`.
    - A new board with empty flash starts in bootloader mode by itself.
    - Otherwise, hold Key 1 while plugging the keyboard in.
 2. The keyboard shows up as a USB drive called `RPI-RP2`.
-3. Copy `rppk_default.uf2` to the drive. The keyboard restarts on its own and is ready to use.
+3. Copy the `.uf2` file to the drive, either the one you downloaded or your own `rppk_default.uf2`. The keyboard restarts on its own and is ready to use.
+
+For a firmware you built yourself on Linux:
 
 ```bash
 cp ~/qmk_firmware/rppk_default.uf2 /media/$USER/RPI-RP2/
@@ -136,9 +145,18 @@ All settings are in `Firmware/rppk/keymaps/default/`. Recompile and flash after 
 
 | What to change | Where |
 | --- | --- |
-| Key functions, for example F2 to F5 | `keymap.c`: change `KC_F2` to `KC_F5` in `#define F2_CAD LT(0, KC_F2)` |
+| Key 4, short press (default F2) | Choose it when compiling, see below, or change `KEY4` in `rules.mk` |
+| Other key functions | `keymap.c` |
 | Long press time (default 500 ms) | `config.h`: `TAPPING_TERM` |
 | How close together Key 1 and Key 4 must be pressed (default 50 ms) | `config.h`: `COMBO_TERM` |
+
+To use another key than F2 for Key 4, name it when compiling, without the `KC_` prefix. For example, for F5:
+
+```bash
+qmk compile -kb rppk -km default -e KEY4=F5
+```
+
+The same works for F1, F11, DEL and so on. Matching keycaps are in [Extra_Keycaps.3mf](3D/Extra_Keycaps.3mf). The long press is always Ctrl+Alt+Del.
 
 Key names are listed in the [QMK keycode reference](https://docs.qmk.fm/keycodes).
 
@@ -152,6 +170,8 @@ Key names are listed in the [QMK keycode reference](https://docs.qmk.fm/keycodes
 | 2 | Enclosure lid |
 | 3 | Four keycaps with two-color text |
 | 4 | Enclosure bottom |
+
+[Extra_Keycaps.3mf](3D/Extra_Keycaps.3mf) has other keycaps for Key 4: F1, F5, F8, F10, F11, F12 and DEL. They have the same size and print settings as the F2 keycap. Delete the ones you don't need in the slicer before printing.
 
 ## Bill of Materials (3D)
 
