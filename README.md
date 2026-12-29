@@ -17,10 +17,10 @@ The keyboard has four keys and two modes. The LED shows which mode is active.
 | Key 1 | Esc | – | ← Left |
 | Key 2 | Tab | – | ↑ Up |
 | Key 3 | Enter | – | ↓ Down |
-| Key 4 | F1 | Ctrl+Alt+Del | → Right |
+| Key 4 | F2 | Ctrl+Alt+Del | → Right |
 
 - **Switch mode:** press Key 1 and Key 4 at the same time. Press them together again to go back.
-- **Long press on Key 4:** Ctrl+Alt+Del is sent once the key has been held for 0.5 seconds. A short press sends F1.
+- **Long press on Key 4:** Ctrl+Alt+Del is sent once the key has been held for 0.5 seconds. A short press sends F2.
 - **Bootloader:** hold Key 1 while plugging the keyboard in. It shows up as the USB drive `RPI-RP2`, ready for new firmware.
 
 The full user manual, in English and Swedish, is in [Manual](Manual/).
@@ -32,7 +32,7 @@ The full user manual, in English and Swedish, is in [Manual](Manual/).
 | [Firmware/rppk](Firmware/rppk) | QMK keyboard definition and default keymap |
 | [KiCad](KiCad) | Schematic, PCB layout, project file (KiCad 10) and 3D models |
 | [Production](Production) | Gerber and drill files (zip), bill of materials (`bom.csv`) and component positions (`.pos`) |
-| [3D](3D) | Print-ready enclosure for Bambu Lab (.3mf) |
+| [3D](3D) | Print-ready enclosure, keycaps, storage case and assembly jig for Bambu Lab (.3mf) |
 | [Manual](Manual) | User manual (Markdown and PDF) |
 | [Images](Images) | Product pictures |
 
@@ -56,7 +56,7 @@ GPIO assignment:
 | Key 1 (Esc) | GP22 |
 | Key 2 (Tab) | GP23 |
 | Key 3 (Enter) | GP19 |
-| Key 4 (F1 / Ctrl+Alt+Del) | GP20 |
+| Key 4 (F2 / Ctrl+Alt+Del) | GP20 |
 | Arrow mode LED | GP18 |
 
 ## Building the firmware
@@ -115,22 +115,42 @@ All settings are in `Firmware/rppk/keymaps/default/`. Recompile and flash after 
 
 | What to change | Where |
 | --- | --- |
-| Key functions, for example F1 to F2 | `keymap.c`: change `KC_F1` to `KC_F2` in `#define F1_CAD LT(0, KC_F1)` |
+| Key functions, for example F2 to F5 | `keymap.c`: change `KC_F2` to `KC_F5` in `#define F2_CAD LT(0, KC_F2)` |
 | Long press time (default 500 ms) | `config.h`: `TAPPING_TERM` |
 | How close together Key 1 and Key 4 must be pressed (default 50 ms) | `config.h`: `COMBO_TERM` |
 
 Key names are listed in the [QMK keycode reference](https://docs.qmk.fm/keycodes).
 
+## 3D-printed parts
+
+[All_Parts.3mf](3D/All_Parts.3mf) contains everything on four plates, set up for a Bambu Lab X1 Carbon with a 0.4 mm nozzle, 0.2 mm layers and PLA:
+
+| Plate | Parts |
+| --- | --- |
+| 1 | Storage case, bottom and lid |
+| 2 | Enclosure lid |
+| 3 | Four keycaps with two-color text |
+| 4 | Enclosure bottom |
+
 ## Bill of Materials (3D)
 
-To assemble the enclosure, you will need the following hardware in addition to the 3D-printed parts:
+In addition to the 3D-printed parts, you will need:
 
-| Qty | Part | Specification | Notes |
-| :--- | :--- | :--- | :--- |
-| 4 | Screw | M2 x 8 mm | Socket head or pan head |
-| 4 | Nut | M2 | Standard hex nut |
+| Qty | Part | Specification | Used for |
+| ---: | --- | --- | --- |
+| 4 | Screw | M2 x 6 mm | Enclosure |
+| 4 | Nut | M2 | Enclosure |
+| 1 | Screw | M2.5 x 16 mm | Storage case hinge |
+| 1 | Nut | M2.5 | Storage case hinge |
 
-The spacers are necessary and must be placed between the lid and the PCB.
+## Assembling the enclosure
+
+The enclosure is assembled upside down, with the keycaps facing down. [Assembly_Jig.3mf](3D/Assembly_Jig.3mf) is a small printed jig that holds the lid and keeps the keycaps in place, so that both hands are free for the screws.
+
+1. Place the lid in the jig, outside facing down.
+2. Put the four M2 nuts in the lid and place the keycaps in their openings.
+3. Place the PCB on top, with the switches facing down towards the keycaps.
+4. Put the enclosure bottom on and fasten it with the four M2 x 6 mm screws.
 
 ## License
 

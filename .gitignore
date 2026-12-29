@@ -24,3 +24,7 @@ fp-info-cache
 *~
 .DS_Store
 Thumbs.db
+
+# Local only
+Kostnad/
+*_ORG

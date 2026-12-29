@@ -4,7 +4,7 @@
 // RP2040 Mini Keyboard - Pickels 3D LAB
 //
 //   Knapp:      1      2      3      4
-//   Normal:     Esc    Tab    Enter  F1 (kort) / Ctrl+Alt+Del (lång)
+//   Normal:     Esc    Tab    Enter  F2 (kort) / Ctrl+Alt+Del (lång)
 //   Pilläge:    Left   Up     Down   Right
 //
 //   Knapp 1 + 4 samtidigt: växla mellan normalläge och pilläge.
@@ -17,12 +17,12 @@ enum layers {
     _ARROWS,
 };
 
-// Kort tryck = F1, långtryck = Ctrl+Alt+Del (hanteras i process_record_user)
-#define F1_CAD LT(0, KC_F1)
+// Kort tryck = F2, långtryck = Ctrl+Alt+Del (hanteras i process_record_user)
+#define F2_CAD LT(0, KC_F2)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
-        KC_ESC,  KC_TAB,  KC_ENT,  F1_CAD
+        KC_ESC,  KC_TAB,  KC_ENT,  F2_CAD
     ),
     [_ARROWS] = LAYOUT(
         KC_LEFT, KC_UP,   KC_DOWN, KC_RGHT
@@ -30,14 +30,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 // Knapp 1 + knapp 4 växlar pilläget
-const uint16_t PROGMEM toggle_combo[] = {KC_ESC, F1_CAD, COMBO_END};
+const uint16_t PROGMEM toggle_combo[] = {KC_ESC, F2_CAD, COMBO_END};
 combo_t key_combos[] = {
     COMBO(toggle_combo, TG(_ARROWS)),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case F1_CAD:
+        case F2_CAD:
             if (!record->tap.count && record->event.pressed) {
                 tap_code16(LCTL(LALT(KC_DEL)));
                 return false;

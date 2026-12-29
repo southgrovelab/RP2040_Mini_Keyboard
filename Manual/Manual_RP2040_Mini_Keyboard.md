@@ -13,7 +13,7 @@ The RP2040 Mini Keyboard has four keys and two modes: Normal mode and Arrow mode
 | Key 1 | Esc | – | ← Left |
 | Key 2 | Tab | – | ↑ Up |
 | Key 3 | Enter | – | ↓ Down |
-| Key 4 | F1 | Ctrl+Alt+Del | → Right |
+| Key 4 | F2 | Ctrl+Alt+Del | → Right |
 
 ### Getting started
 
@@ -28,10 +28,10 @@ Press Key 1 and Key 4 at the same time to switch between Normal mode and Arrow m
 
 ### Short / Long press on Key 4
 
-- Short press: F1
+- Short press: F2
 - Hold for about half a second: Ctrl+Alt+Del
 
-A short press sends F1 when you release the key. Ctrl+Alt+Del is sent as soon as you have held Key 4 for half a second, while you are still holding it. The long press protects against pressing Ctrl+Alt+Del by mistake.
+A short press sends F2 when you release the key. Ctrl+Alt+Del is sent as soon as you have held Key 4 for half a second, while you are still holding it. The long press protects against pressing Ctrl+Alt+Del by mistake.
 
 ### Good to know
 
@@ -47,7 +47,7 @@ RP2040 Mini Keyboard har fyra knappar och två lägen: normalläge och pilläge.
 | Knapp 1 | Esc | – | ← Vänster |
 | Knapp 2 | Tab | – | ↑ Upp |
 | Knapp 3 | Enter | – | ↓ Ner |
-| Knapp 4 | F1 | Ctrl+Alt+Del | → Höger |
+| Knapp 4 | F2 | Ctrl+Alt+Del | → Höger |
 
 ### Kom igång
 
@@ -62,10 +62,10 @@ Tryck på knapp 1 och knapp 4 samtidigt för att växla mellan normalläge och p
 
 ### Kort / Långt tryck på knapp 4
 
-- Kort tryck: F1
+- Kort tryck: F2
 - Håll in i ungefär en halv sekund: Ctrl+Alt+Del
 
-Ett kort tryck skickar F1 när du släpper knappen. Ctrl+Alt+Del skickas så fort du har hållit in knapp 4 en halv sekund, medan du fortfarande håller in den. Långtrycket skyddar mot att Ctrl+Alt+Del trycks av misstag.
+Ett kort tryck skickar F2 när du släpper knappen. Ctrl+Alt+Del skickas så fort du har hållit in knapp 4 en halv sekund, medan du fortfarande håller in den. Långtrycket skyddar mot att Ctrl+Alt+Del trycks av misstag.
 
 ### Bra att veta
 
