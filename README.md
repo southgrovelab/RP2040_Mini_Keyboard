@@ -173,6 +173,8 @@ Key names are listed in the [QMK keycode reference](https://docs.qmk.fm/keycodes
 
 [Extra_Keycaps.3mf](3D/Extra_Keycaps.3mf) has other keycaps for Key 4: F1, F5, F8, F10, F11, F12 and DEL. They have the same size and print settings as the F2 keycap. Delete the ones you don't need in the slicer before printing.
 
+**Tip:** Print the keycaps with a 0.2 mm nozzle for sharper text. The files are set up for 0.4 mm, so select the 0.2 mm nozzle profile in the slicer first and keep the 0.1 mm layer height on the keycaps.
+
 ## Bill of Materials (3D)
 
 In addition to the 3D-printed parts, you will need:
