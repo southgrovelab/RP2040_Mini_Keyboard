@@ -109,6 +109,27 @@ The finished firmware is saved as `~/qmk_firmware/rppk_default.uf2`.
 cp ~/qmk_firmware/rppk_default.uf2 /media/$USER/RPI-RP2/
 ```
 
+## Testing the keyboard
+
+On Linux, `evtest` shows exactly what the keyboard sends. With `--grab`, the key presses do not reach the desktop, so Ctrl+Alt+Del is safe to test.
+
+```bash
+sudo apt install evtest
+sudo evtest --grab
+```
+
+Select **RP2040 Mini Keyboard** in the list, then press the keys:
+
+| Action | Expected output |
+| --- | --- |
+| Key 1, 2, 3 | `KEY_ESC`, `KEY_TAB`, `KEY_ENTER` |
+| Key 4, short press | `KEY_F2` |
+| Key 4, hold for 0.5 s | `KEY_LEFTCTRL`, `KEY_LEFTALT`, `KEY_DELETE` |
+| Key 1 + Key 4 together | No output, the LED turns on or off |
+| Key 1, 2, 3, 4 in Arrow mode | `KEY_LEFT`, `KEY_UP`, `KEY_DOWN`, `KEY_RIGHT` |
+
+`value 1` means pressed, `value 0` released and `value 2` repeated while held. Press Ctrl+C on another keyboard to quit.
+
 ## Customizing
 
 All settings are in `Firmware/rppk/keymaps/default/`. Recompile and flash after a change.
