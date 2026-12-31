@@ -2,7 +2,7 @@
 
 A tiny four-key USB keyboard in a USB stick form factor, built around the RP2040 and running [QMK](https://qmk.fm/) firmware.
 
-![RP2040 Mini Keyboard](Images/RP2040_Minikeyboard_product_showcase.png)
+![RP2040 Mini Keyboard](Images/White_key_RP2040_minikeyboard_with_text.png)
 
 ## Version
 
