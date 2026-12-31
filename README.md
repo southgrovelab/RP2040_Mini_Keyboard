@@ -181,6 +181,8 @@ Print settings:
 
 The extra keycaps have the same size and print settings as the F2 keycap. Delete the ones you don't need in the slicer before printing.
 
+The printed parts are also available on [MakerWorld](https://makerworld.com/en/models/3982670-rp2040-mini-keyboard-4-key-usb-stick-with-case) and [Printables](https://www.printables.com/model/1987045-rp2040-mini-keyboard-4-key-usb-stick-with-case).
+
 ## Bill of Materials (3D)
 
 In addition to the 3D-printed parts, you will need:
